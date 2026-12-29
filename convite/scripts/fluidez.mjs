@@ -17,7 +17,7 @@ const TIPOS = { UpdateLayoutTree: 'estilo', Layout: 'layout', PrePaint: 'pintura
 
 const nav = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--enable-gpu', '--ignore-gpu-blocklist'], protocolTimeout: 300000 });
 for (const [nome, viewport, freio, gesto, passo] of [
-  ['celular', { width: 412, height: 823, deviceScaleFactor: 1.75, isMobile: true, hasTouch: true }, +(process.env.FREIO ?? 1), 'touch', 900],
+  ['celular', { width: 412, height: 823, deviceScaleFactor: 3, isMobile: true, hasTouch: true }, +(process.env.FREIO ?? 1), 'touch', 900],
   ['computador', { width: +(process.env.W ?? 1536), height: +(process.env.H ?? 730), deviceScaleFactor: +(process.env.DPR ?? 1.25) }, 1, 'mouse', 1100],
 ].filter(([n]) => !QUAL || QUAL === n))
   for (let rodada = 0; rodada < +RODADAS; rodada++) {

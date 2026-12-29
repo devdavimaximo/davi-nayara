@@ -2,13 +2,32 @@ import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { REDUZIDO } from './env';
+import { MAO, REDUZIDO } from './env';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 // a barra do navegador do celular aparece e some: isso não é motivo para recalcular tudo
 ScrollTrigger.config({ ignoreMobileResize: true });
 
 let lenis: Lenis | null = null;
+
+/**
+ * Perguntar a posição da rolagem no meio do quadro obriga o navegador a refazer os estilos ali mesmo, e o
+ * GSAP pergunta várias vezes. No celular ele recebe a que veio no aviso de rolagem, quando ela sai de graça.
+ */
+if (MAO && !REDUZIDO) {
+  let y = window.scrollY;
+  window.addEventListener('scroll', () => (y = window.scrollY), { capture: true, passive: true });
+  ScrollTrigger.scrollerProxy(document.documentElement, {
+    scrollTop(v) {
+      if (v !== undefined) {
+        window.scrollTo(0, v);
+        y = window.scrollY;
+      }
+      return y;
+    },
+    getBoundingClientRect: () => ({ top: 0, left: 0, width: window.innerWidth, height: window.innerHeight }) as DOMRect,
+  });
+}
 
 /** o que há para pintar neste quadro */
 const fila = new Set<() => void>();

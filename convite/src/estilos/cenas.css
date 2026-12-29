@@ -565,6 +565,49 @@ html[data-estado='abrindo'] {
   visibility: hidden;
   pointer-events: none;
 }
+.aro--chapa {
+  inset: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--dourado);
+  visibility: visible;
+  clip-path: circle(0);
+}
+/* no celular o calendário é ampliado como imagem, e a sombra da última folha some sem redesenhar a folha */
+[data-mao] .data {
+  will-change: transform, opacity;
+}
+[data-mao] .sitio-palco,
+[data-mao] .sitio-janela,
+[data-mao] .data-texto {
+  will-change: opacity;
+}
+/* aberta ou não, a janela está sempre lá: só o link dela recebe o toque */
+[data-mao] .sitio-janela {
+  pointer-events: none;
+}
+[data-mao] .legenda[data-ativa] .elo {
+  pointer-events: auto;
+}
+[data-mao] .mes::before {
+  box-shadow:
+    0 0 0 1px rgb(201 211 221 / 0.9),
+    0 20px 40px -14px rgb(47 58 69 / 0.3);
+}
+[data-mao] .mes:last-child::before {
+  box-shadow: none;
+}
+[data-mao] .mes:last-child::after {
+  content: '';
+  position: absolute;
+  inset: -26px max(-26px, calc(var(--mg) * -0.75)) -18px;
+  z-index: -1;
+  box-shadow:
+    0 0 0 1px rgb(201 211 221 / 0.9),
+    0 20px 40px -14px rgb(47 58 69 / 0.3);
+  opacity: var(--sombra);
+  will-change: opacity;
+}
 .sitio-sombra {
   background: linear-gradient(transparent 46%, rgb(47 58 69 / 0.78) 92%);
   opacity: 0;

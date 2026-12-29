@@ -2,8 +2,8 @@ import { memo, useEffect, useRef, useState } from 'react';
 import Agenda from '../ui/Agenda';
 import { destinatario, wedding } from '../config/wedding';
 import { ABRE, alianca, raioAberto } from '../lib/alianca';
-import { FINO, LARGA, REDUZIDO, folga, limitar, naVez, trecho, useMidia } from '../lib/env';
-import { ensaiar } from '../lib/ensaio';
+import { FINO, LARGA, MAO, REDUZIDO, folga, limitar, naVez, trecho, useMidia } from '../lib/env';
+import { ensaiar, percorrer } from '../lib/ensaio';
 import { olhar } from '../lib/olhar';
 import { ScrollTrigger, noQuadro, pincel, useGSAP } from '../lib/rolagem';
 import { agora, dias, fase } from '../lib/tempo';
@@ -86,7 +86,7 @@ export default function Sitio() {
   const palco = useRef<Cena | null>(null);
   const naTela = useRef(false);
   const ponto = useRef(0);
-  const ensaio = useRef<(() => () => void) | null>(null);
+  const ensaio = useRef<(() => (() => void) | undefined) | null>(null);
   const larga = useMidia(LARGA);
   const [vivo, setVivo] = useState(false);
   const [foto, setFoto] = useState(0);
@@ -188,7 +188,7 @@ export default function Sitio() {
       /** um círculo que cresce de `r0` até cobrir a tela, com o aro na borda */
       const abrir = (de: { x: number; y: number; r: number }, k: number) => {
         const raio = raioAberto(de, k, W, H);
-        if (k > 0 && k < 1) {
+        if (!MAO && k > 0 && k < 1) {
           const lado = `${(raio * 2).toFixed(1)}px`;
           pinta(aro, { transform: `translate(${(de.x - raio).toFixed(1)}px, ${(de.y - raio).toFixed(1)}px)`, width: lado, height: lado });
         }
@@ -199,12 +199,19 @@ export default function Sitio() {
        * Sem isso o navegador recorta camada por camada, e se prepara para cada uma no meio da rolagem.
        */
       const inteiro = (k: number) => (k > 0 && k < 1 ? '0.999' : '1');
+      /**
+       * No celular, o que ainda não abriu fica transparente, e não recortado: assim já chega pintado. O recorte
+       * largo está ali só para o navegador não ter que refazer tudo quando o de verdade começar.
+       */
+      const escondido = (k: number) => (MAO && !REDUZIDO && k <= 0 ? { 'clip-path': 'circle(4000px)', opacity: '0' } : null);
       const espera = REDUZIDO ? 0 : (ABRE * 0.4) / telas;
       let ensaiando = false;
+      /** onde começa a viagem */
+      const parte = MAO ? c : b + (c - b) * 0.55;
       const pintar = (v: number) => {
         // 0. o calendário se abre de dentro das alianças (Sim.tsx)
         const nasce = REDUZIDO ? 1 : limitar((v * telas) / ABRE);
-        pinta(palcoEl, { 'clip-path': nasce <= 0 ? 'circle(0)' : abrir(alianca, nasce).corte, opacity: inteiro(nasce) });
+        pinta(palcoEl, escondido(nasce) ?? { 'clip-path': nasce <= 0 ? 'circle(0)' : abrir(alianca, nasce).corte, opacity: inteiro(nasce) });
         // 1. os meses vêm ao encontro
         const t = F ? limitar((v - espera) / (a - espera)) : 1;
         const cam = (1 - (1 - t) ** 1.6) * F;
@@ -225,19 +232,22 @@ export default function Sitio() {
         const k = limitar((v - b) / (c - b));
         const { raio, corte } = k > 0 ? abrir(centro, k) : { raio: centro.r, corte: 'circle(0)' };
         const aberto = k > 0;
-        pinta(janela, { visibility: aberto ? 'visible' : 'hidden', 'clip-path': corte, opacity: inteiro(k) });
+        // no celular o aro é uma chapa dourada atrás da janela, um fio maior do que ela: crescer não custa nada
+        if (MAO) pinta(aro, { 'clip-path': k > 0 && k < 1 ? `circle(${(raio + 1.6).toFixed(1)}px at ${centro.x.toFixed(1)}px ${centro.y.toFixed(1)}px)` : 'circle(0)' });
+        pinta(janela, escondido(k) ?? { visibility: aberto ? 'visible' : 'hidden', 'clip-path': corte, opacity: inteiro(k) });
         const seVe = (1 - trecho(k, 0.35, 0.7)) * (REDUZIDO ? 1 : trecho(nasce, 0, 0.3));
         pinta(data, { opacity: seVe.toFixed(3) });
         // depois que o calendário some, não faz sentido continuar a ampliá-lo
         if (seVe > 0.001 || k === 0) pinta(data, { transform: `scale(${Math.min(raio / centro.r, 14).toFixed(4)})` });
-        pinta(aro, { visibility: (aberto && k < 1) || (nasce > 0 && nasce < 1) ? 'visible' : 'hidden' });
+        if (!MAO) pinta(aro, { visibility: (aberto && k < 1) || (nasce > 0 && nasce < 1) ? 'visible' : 'hidden' });
         if (ensaiando) return;
         // 3. a viagem
-        const p = limitar((v - (b + (c - b) * 0.55)) / (1 - (b + (c - b) * 0.55)));
+        const p = limitar((v - parte) / (1 - parte));
         ponto.current = p;
         palco.current?.ir(p);
         // desenhar escondido entope a placa de vídeo: a cena só roda enquanto aparece
-        aparece = aberto && p < 1;
+        // no celular, enquanto o círculo cresce o que se vê dentro dele é um quadro parado: ela ganha vida quando ele termina
+        aparece = (MAO ? k >= 1 : aberto) && p < 1;
         ligar();
         pinta(clarao, { opacity: trecho(p * VIAGEM, VIAGEM - 0.19, VIAGEM - 0.017).toFixed(3) });
         let i = 0;
@@ -264,6 +274,11 @@ export default function Sitio() {
       ScrollTrigger.create({ trigger: r, start: 'top top', end: 'bottom top', onToggle: (s) => ((dentroDela = s.isActive), ligar()) });
       ensaio.current = () => {
         const abre = ABRE / telas;
+        if (MAO) {
+          const em = (v: number) => trilho.start + v * (trilho.end - trilho.start);
+          const passos = [...[0.7, 0.02, 0.06, 0.15, 0.25, 0.33, 0.4, 0.46, 0.53, 0.6, 0.7, 0.85, 0.97].map((x) => x * abre), ...[0.45, 0.7, 0.95].map((x) => x * a), (a + b) / 2, ...[0.03, 0.15, 0.3, 0.45, 0.6, 0.75, 0.95, 1.05].map((x) => b + (c - b) * x)];
+          return percorrer(passos.map(em), vivo ? [] : [...document.querySelectorAll('.sim-agua, .sitio-janela')]);
+        }
         const momentos = [...[0.04, 0.3, 0.45, 0.6, 0.85].map((x) => x * abre), ...[0.45, 0.7, 0.95].map((x) => x * a), (a + b) / 2, ...[0.1, 0.5, 0.75, 0.95].map((x) => b + (c - b) * x)];
         const posar = (v: number) => {
           ensaiando = true;
@@ -274,7 +289,7 @@ export default function Sitio() {
         return ensaiar(palcoEl, '.mes:nth-child(n + 3):not(:last-child) .mes-dias', momentos, posar, () => pintar(trilho.progress));
       };
     },
-    { scope: raiz, dependencies: [larga, telas, disposto], revertOnUpdate: true },
+    { scope: raiz, dependencies: [larga, telas, disposto, MAO && vivo], revertOnUpdate: true },
   );
 
   // com os meses todos prontos, e antes de alguém tocar no selo
@@ -283,7 +298,8 @@ export default function Sitio() {
     let parar: (() => void) | undefined;
     const desistir = folga(() => (parar = ensaio.current?.()));
     return () => (desistir(), parar?.());
-  }, [disposto, cheios, folhas, larga]);
+    // no celular, de novo quando a cena do sítio fica pronta: aí ela também ensaia
+  }, [disposto, cheios, folhas, larga, MAO && vivo]);
 
   useEffect(() => {
     let id = 0;
@@ -297,7 +313,7 @@ export default function Sitio() {
   }, [vivo]);
 
   return (
-    <section className="sitio" ref={raiz} style={{ height: `calc(${telas + 1} * 100lvh)`, '--abre-sitio': ABRE } as React.CSSProperties} aria-label="A data e o lugar">
+    <section className="sitio" ref={raiz} data-mao={MAO || undefined} style={{ height: `calc(${telas + 1} * 100lvh)`, '--abre-sitio': ABRE } as React.CSSProperties} aria-label="A data e o lugar">
       <span className="ancora" id="data" style={{ top: `calc(${(ida + T.espera * 0.86).toFixed(2)} * 100lvh)` }} />
       <span className="ancora" id="sitio" style={{ top: `calc(${(ida + T.espera + T.portal * 1.02).toFixed(2)} * 100lvh)` }} />
       <div className="sitio-palco">
@@ -314,6 +330,7 @@ export default function Sitio() {
           <div className="data-texto data-baixo">{f === 'antes' && <Agenda />}</div>
         </div>
 
+        {MAO && <i className="aro aro--chapa" aria-hidden="true" />}
         <div className="sitio-janela" data-vivo={vivo || undefined}>
           <div className="sitio-fotos" aria-hidden="true">
             {FOTOS.map((_, i) => (vivo || Math.abs(i - foto) > 1 ? null : <img key={i} src={imagem(larga, i)} alt="" data-ativa={i === foto || undefined} />))}
@@ -343,7 +360,7 @@ export default function Sitio() {
           ))}
           <div className="sitio-clarao" />
         </div>
-        <i className="aro" aria-hidden="true" />
+        {!MAO && <i className="aro" aria-hidden="true" />}
       </div>
     </section>
   );

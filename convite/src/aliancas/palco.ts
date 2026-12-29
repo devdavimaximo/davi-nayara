@@ -363,10 +363,12 @@ export async function montar(tela: HTMLCanvasElement | OffscreenCanvas, { gravac
     claridade.visible = true;
     if (verso) verso.malha.visible = false;
   }
-  function desenhar(t: number) {
+  let vez = false;
+  function desenhar(t: number, andando = false) {
     U.uTempo.value = t;
     posicionar();
-    refletir();
+    // no celular o espelho é refeito um quadro sim, outro não: ele guarda de onde foi visto, e o reflexo continua no lugar
+    if (!(leve && andando && (vez = !vez))) refletir();
     r.render(cena, cam);
   }
 
@@ -374,6 +376,14 @@ export async function montar(tela: HTMLCanvasElement | OffscreenCanvas, { gravac
   let ativo = false;
   let antes = 0;
   const tempos: number[] = [];
+  let pede = 0;
+  function acomodar() {
+    if (!pede) return;
+    dpr = pede;
+    pede = 0;
+    medir();
+    desenhar(antes / 1000);
+  }
   function passo(agora: number) {
     if (!ativo) return;
     quadro = requestAnimationFrame(passo);
@@ -383,14 +393,12 @@ export async function montar(tela: HTMLCanvasElement | OffscreenCanvas, { gravac
     if (dt < 200 && tempos.push(dt) >= 40) {
       const m = tempos.reduce((a, b) => a + b) / tempos.length;
       tempos.length = 0;
-      if (m > 19 && dpr > 1) {
-        dpr = Math.max(1, dpr * 0.85);
-        medir();
-      }
+      // mudar o tamanho recria as imagens, o que é um tranco: fica para quando ninguém estiver vendo
+      if (m > 19 && dpr > 1) pede = Math.max(1, dpr * 0.8);
     }
     pan.x += (pan.ax - pan.x) * 0.05;
     pan.y += (pan.ay - pan.y) * 0.05;
-    desenhar(agora / 1000);
+    desenhar(agora / 1000, true);
   }
   const perdeu = (e: Event) => {
     e.preventDefault();
@@ -404,6 +412,24 @@ export async function montar(tela: HTMLCanvasElement | OffscreenCanvas, { gravac
   v = 3;
   posicionar();
   await compilar(r, cena, cam, 3);
+  // cronometra as duas de perto, que é o mais pesado, e já começa na nitidez que cabe neste aparelho
+  if (leve) {
+    const gl = r.getContext();
+    const ponto = new Uint8Array(4);
+    v = TRILHO + 0.2;
+    let melhor = Infinity;
+    for (let i = 0; i < 4; i++) {
+      const t = performance.now();
+      desenhar(i);
+      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, ponto);
+      if (i) melhor = Math.min(melhor, performance.now() - t);
+      await new Promise((ok) => setTimeout(ok, 12));
+    }
+    if (melhor > 10) {
+      dpr = Math.max(1, dpr * Math.sqrt(10 / melhor));
+      medir();
+    }
+  }
   desenhar(0);
   v = 0;
   desenhar(0);
@@ -440,7 +466,10 @@ export async function montar(tela: HTMLCanvasElement | OffscreenCanvas, { gravac
       if (sim) {
         antes = performance.now();
         quadro = requestAnimationFrame(passo);
-      } else cancelAnimationFrame(quadro);
+      } else {
+        cancelAnimationFrame(quadro);
+        acomodar();
+      }
     },
     /** um quadro parado, para fotografar a cena */
     fotografar(x: number, t = 4) {

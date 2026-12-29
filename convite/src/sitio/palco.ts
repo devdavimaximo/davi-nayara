@@ -342,6 +342,8 @@ export async function montar(tela: HTMLCanvasElement | OffscreenCanvas, { cartao
   let apertou = false;
   let folgados = 0;
   let imoveis = 0;
+  /** o tempo da cena só corre com ela ligada: ao ganhar vida, o vento continua de onde o quadro parado estava */
+  let relogio = 0;
   function passo(agora: number) {
     if (!ativo) return;
     quadro = requestAnimationFrame(passo);
@@ -402,7 +404,8 @@ export async function montar(tela: HTMLCanvasElement | OffscreenCanvas, { cartao
       ultimo = atual;
       posicionar(atual);
     }
-    desenhar(agora / 1000, false, dt);
+    relogio += Math.min(dt, 100) / 1000;
+    desenhar(relogio, false, dt);
   }
   /**
    * Antes de aparecer, a cena se cronometra em dois pontos pesados da viagem, com a
@@ -427,7 +430,7 @@ export async function montar(tela: HTMLCanvasElement | OffscreenCanvas, { cartao
     };
     let cabe = 1;
     let parada = 1;
-    for (const u of [2.1, 13.8]) {
+    for (const u of leve ? [0.3, 2.1, 13.8] : [2.1, 13.8]) {
       posicionar(u / VIAGEM);
       const [cheia, meia] = [await cronometrar(1), await cronometrar(0.5)];
       // o tempo é uma parte fixa mais uma que cresce com os pontos pintados
@@ -438,9 +441,16 @@ export async function montar(tela: HTMLCanvasElement | OffscreenCanvas, { cartao
     }
     dpr = Math.max(teto * cabe, Math.min(0.75, teto));
     calmo = Math.max(teto * parada, dpr);
-    posicionar(0);
+    pousar();
+  }
+  /** deixa pronto, na nitidez cheia, o quadro parado do começo da viagem */
+  function pousar() {
+    atual = ultimo = 0;
+    imoveis = 25;
+    repouso = true;
     acertarNitidez();
-    desenhar(0);
+    posicionar(0);
+    desenhar(relogio);
   }
   const perdeu = (e: Event) => {
     e.preventDefault();
@@ -505,7 +515,10 @@ export async function montar(tela: HTMLCanvasElement | OffscreenCanvas, { cartao
         atual = alvo.p;
         antes = performance.now();
         quadro = requestAnimationFrame(passo);
-      } else cancelAnimationFrame(quadro);
+      } else {
+        cancelAnimationFrame(quadro);
+        if (alvo.p === 0) pousar();
+      }
     },
     /** um quadro parado, para fotografar a cena */
     fotografar(p: number, t = 20) {

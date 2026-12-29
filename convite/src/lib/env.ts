@@ -7,6 +7,9 @@ export const REDUZIDO = mq('(prefers-reduced-motion: reduce)');
 /** abrindo em casa, no computador ou no celular do mesmo Wi-Fi: libera a prévia do que ainda não está pronto */
 export const LOCAL = /^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|\[::1\])/.test(location.hostname) || location.protocol === 'file:';
 
+/** celular: a placa e o processador são outros, e as cenas se movem do jeito mais leve */
+export const MAO = !FINO || (typeof window !== 'undefined' && window.innerWidth < 900);
+
 export const limitar = (v: number, a = 0, b = 1) => Math.min(Math.max(v, a), b);
 export const entre = (a: number, b: number, t: number) => a + (b - a) * t;
 /** o trecho [a, b] de um progresso 0..1, normalizado e suavizado */
