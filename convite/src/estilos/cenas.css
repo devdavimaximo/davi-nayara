@@ -238,8 +238,8 @@ html[data-estado='selado'] .carta-lente .foto img {
     opacity 1.5s ease;
 }
 .nomes-ele {
-  /* em cima da blusa escura dele */
-  right: calc(var(--borda) + 0.24em);
+  /* em cima da camiseta escura dele, longe dos rostos */
+  left: calc(var(--borda) - 0.06em);
   bottom: 0.24em;
 }
 .nomes-ela {

@@ -73,32 +73,31 @@
   "previa": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAACQBQCdASoUABkAPu1grFAppSQisBgIATAdiWkAE8AA1dMVfesgWHFlD1GlG3/v2DCmy5s+QAD+w+wiMenrcqLBbTJCd8tsEAEPSVo95QS9p/vMdRSOjexOnj5OLTpAbfUxcIV1iifPjN8S20TTRHbERCdqs4AxwxcK+4V/KYFyirT6G0pmORroASC/bYgfw9rYFWkeeuKYEKJZwi3mcR4AAAA="
  },
  "convite": {
-  "w": 900,
-  "h": 1351,
+  "w": 755,
+  "h": 533,
   "avif": [
    480,
-   800,
-   900
+   755
   ],
   "webp": [
-   800
+   755
   ],
-  "alt": "Ela encosta a cabeça no ombro dele, de olhos fechados, num campo dourado de fim de tarde",
+  "alt": "Os dois se beijando num terraço ao anoitecer, com o céu lilás ao fundo",
   "escura": true,
-  "previa": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAADwBQCdASoUAB4APu1qrlCppaQiqAqpMB2JagDIyuz/csACs3b65G/OsNCPZfMzKtyoktlDhj41AAD++s8i7Ow6wcfmWkvdpdPJeGiWA/GQuFA94M3sSFYe7854TQuI3ZYwNYpt81pAZkm3fnVU6I/osMV+S5cUDUWOHyvpjm/o5pTpWVSdBGzqRxelRqwicn2gwl3eAx03BYX6TVQSH1kTtpz1hvlNgLuQAA=="
+  "previa": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAwBACdASoUAA4APu1iqU2ppaOiMAgBMB2JQBOmUABk8Mn7GoAjqh4b4AAAyoEwtdgFnkSQnDWtTqTit+zifytBzOPck8YzKDw1S7szsFuQuaz2p+yzZdZQEo40octgxEUSuFITrc3vVUdXbzNqLxS3w2xbEkRuJp8lrgAA"
  },
  "convite-larga": {
-  "w": 900,
-  "h": 1351,
+  "w": 755,
+  "h": 533,
   "avif": [
    480,
-   800,
-   900
+   755
   ],
   "webp": [
-   800
+   755
   ],
-  "alt": "Ela encosta a cabeça no ombro dele, de olhos fechados, num campo dourado de fim de tarde",
-  "previa": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAADwBQCdASoUAB4APu1qrlCppaQiqAqpMB2JagDIyuz/csACs3b65G/OsNCPZfMzKtyoktlDhj41AAD++s8i7Ow6wcfmWkvdpdPJeGiWA/GQuFA94M3sSFYe7854TQuI3ZYwNYpt81pAZkm3fnVU6I/osMV+S5cUDUWOHyvpjm/o5pTpWVSdBGzqRxelRqwicn2gwl3eAx03BYX6TVQSH1kTtpz1hvlNgLuQAA=="
+  "alt": "Os dois se beijando num terraço ao anoitecer, com o céu lilás ao fundo",
+  "escura": true,
+  "previa": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAwBACdASoUAA4APu1iqU2ppaOiMAgBMB2JQBOmUABk8Mn7GoAjqh4b4AAAyoEwtdgFnkSQnDWtTqTit+zifytBzOPck8YzKDw1S7szsFuQuaz2p+yzZdZQEo40octgxEUSuFITrc3vVUdXbzNqLxS3w2xbEkRuJp8lrgAA"
  }
 }
