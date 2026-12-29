@@ -6,8 +6,9 @@
  *
  * `posar(v)` pinta o palco de verdade no momento `v`; `voltar()` o devolve. Os dois
  * acontecem dentro do mesmo quadro, então na tela o palco nunca sai do lugar.
+ * O que se repete não precisa ir na cópia: `dispensa` diz o que fica de fora.
  */
-export function ensaiar(palco: HTMLElement, momentos: number[], posar: (v: number) => void, voltar: () => void) {
+export function ensaiar(palco: HTMLElement, dispensa: string, momentos: number[], posar: (v: number) => void, voltar: () => void) {
   const caixa = document.createElement('div');
   caixa.className = 'ensaio';
   caixa.inert = true;
@@ -18,6 +19,7 @@ export function ensaiar(palco: HTMLElement, momentos: number[], posar: (v: numbe
   const daqui = [palco, ...palco.querySelectorAll<HTMLElement>('*')];
   const deLa = [copia, ...copia.querySelectorAll<HTMLElement>('*')];
   const pares = daqui.map((el, i) => [el, deLa[i]] as const).filter(([el]) => el.hasAttribute('style'));
+  for (const el of copia.querySelectorAll(dispensa)) el.replaceChildren();
   let id = 0;
   let i = 0;
   let quadros = 0;

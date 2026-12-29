@@ -270,7 +270,8 @@ export default function Sitio() {
           pintar(v);
           ensaiando = false;
         };
-        return ensaiar(palcoEl, momentos, posar, () => pintar(trilho.progress));
+        // três folhas escritas bastam: as outras são iguais
+        return ensaiar(palcoEl, '.mes:nth-child(n + 3):not(:last-child) .mes-dias', momentos, posar, () => pintar(trilho.progress));
       };
     },
     { scope: raiz, dependencies: [larga, telas, disposto], revertOnUpdate: true },

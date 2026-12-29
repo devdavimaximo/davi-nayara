@@ -339,6 +339,8 @@ export async function montar(tela: HTMLCanvasElement | OffscreenCanvas, { cartao
   /** ritmo antes de baixar a nitidez, a nitidez que se tinha, e quantas vezes baixar não adiantou */
   let teste: { m: number; dpr: number; emVao: number } | null = null;
   let firme = false;
+  let apertou = false;
+  let folgados = 0;
   let imoveis = 0;
   function passo(agora: number) {
     if (!ativo) return;
@@ -376,13 +378,23 @@ export async function montar(tela: HTMLCanvasElement | OffscreenCanvas, { cartao
         firme = true;
         acertarNitidez();
       } else if (m > 18.2 && dpr > 0.75) {
+        apertou = true;
         if (!teste || m <= teste.m * 0.97) teste = { m, dpr, emVao: 0 };
         // muito abaixo do ritmo, o corte é maior: chegar logo é melhor do que ir aos trancos
         dpr = Math.max(0.75, dpr * Math.min(0.9, Math.max(0.7, Math.sqrt(15 / m))));
         // o desfoque e os raios são os primeiros a sair: fluidez vem antes
         economia = Math.min(economia + 1, 2);
         acertarNitidez();
-      } else if (m <= 18.2) teste = null;
+      } else if (m <= 18.2) {
+        teste = null;
+        // sobrou folga: a cronometragem do começo foi tímida, e a nitidez sobe aos poucos até o primeiro sinal de aperto
+        if (!apertou && dpr < teto && ++folgados > 1) {
+          folgados = 0;
+          dpr = Math.min(teto, dpr * 1.12);
+          calmo = Math.max(calmo, dpr);
+          acertarNitidez();
+        }
+      }
     }
     pan.x += (pan.ax - pan.x) * 0.05;
     pan.y += (pan.ay - pan.y) * 0.05;

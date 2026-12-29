@@ -1,6 +1,0 @@
-import sharp from 'sharp'; const S=process.argv[2]+'/ver/';
-const N=['hero','hero2','hero3','sim1','sim2','sim3','ali1','ali2','ali3','cal','por1','por2','por3','por4','sai1','sai2','fim0','fim1','fim2','fim3','fim4','fim5'];
-for(const [m,w,h,g] of [['cel',206,411,11],['pc',480,228,6]]) for(let b=0;b<N.length;b+=g){ const n=N.slice(b,b+g), c=[];
- if(m==='cel'){ for(const [i,x] of n.entries()) for(const [j,p] of [4198,4199].entries()) c.push({input:await sharp(`${S}${m}_${x}_${p}.jpg`).resize(w,h).toBuffer(),left:i*(w+4),top:j*(h+6)}); await sharp({create:{width:n.length*(w+4),height:2*(h+6),channels:3,background:'#f0f'}}).composite(c).jpeg({quality:85}).toFile(`${S}folha_${m}_${b}.jpg`);}
- else { for(const [i,x] of n.entries()) for(const [j,p] of [4198,4199].entries()) c.push({input:await sharp(`${S}${m}_${x}_${p}.jpg`).resize(w,h).toBuffer(),left:(i%3)*(w+6),top:(Math.floor(i/3)*2+j)*(h+4)}); await sharp({create:{width:3*(w+6),height:4*(h+4),channels:3,background:'#f0f'}}).composite(c).jpeg({quality:85}).toFile(`${S}folha_${m}_${b}.jpg`);} }
-for(const m of ['cel','pc']) for(const x of N){const [a,b]=await Promise.all([4198,4199].map(p=>sharp(`${S}${m}_${x}_${p}.jpg`).resize(200).greyscale().raw().toBuffer()));let d=0;for(let i=0;i<a.length;i++)d+=Math.abs(a[i]-b[i]);process.stdout.write(`${m} ${x} ${(d/a.length).toFixed(1)}  `)}
