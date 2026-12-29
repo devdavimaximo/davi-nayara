@@ -1,0 +1,722 @@
+/* ---------- o jantar: os pratos numa roda que gira com a rolagem ---------- */
+.jantar {
+  position: relative;
+}
+.jantar-palco {
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+  overflow: hidden;
+}
+.roda > img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  aspect-ratio: 1400 / 1064;
+  max-width: none;
+  visibility: hidden;
+  will-change: transform;
+}
+.jantar-titulo {
+  position: absolute;
+  inset-inline: var(--mg);
+  top: 26px;
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  transition: opacity 0.5s ease;
+}
+.jantar-titulo[data-some] {
+  opacity: 0;
+}
+.jantar-titulo h2 {
+  white-space: nowrap;
+  font: 400 1.4rem/1.2 var(--serif);
+}
+.jantar-titulo .nota {
+  text-align: right;
+  text-wrap: balance;
+  line-height: 1.35;
+}
+.etapa,
+.jantar-valor {
+  position: absolute;
+  inset-inline: var(--mg);
+  z-index: 1;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.45s ease,
+    visibility 0s 0.45s;
+}
+.etapa[data-ativa],
+.jantar-valor[data-ativa] {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0.08s, 0s;
+}
+.etapa {
+  top: 61svh;
+}
+.etapa .texto {
+  margin-top: 10px;
+}
+.etapa ul,
+.jantar-inclusos {
+  list-style: none;
+  padding: 0;
+}
+.etapa ul {
+  margin-top: 14px;
+}
+.etapa li {
+  font: 400 1.125rem/1.55 var(--serif);
+}
+/* cada linha sobe um pouco depois da outra */
+.etapa > div > *,
+.etapa li {
+  translate: 0 18px;
+  transition: translate 0.9s var(--macio);
+}
+.etapa[data-ativa] > div > *,
+.etapa[data-ativa] li {
+  translate: 0;
+}
+.etapa li:nth-child(2) {
+  transition-delay: 0.05s;
+}
+.etapa li:nth-child(3) {
+  transition-delay: 0.1s;
+}
+.etapa li:nth-child(4) {
+  transition-delay: 0.15s;
+}
+.etapa li:nth-child(5) {
+  transition-delay: 0.2s;
+}
+
+.jantar-valor {
+  top: 52.5svh;
+  translate: 0 -50%;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.jantar-preco {
+  font: 300 clamp(4rem, 19vw, 5.4rem) / 1 var(--titulo);
+  letter-spacing: -0.035em;
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+}
+.jantar-preco span {
+  display: block;
+  margin-top: 0.3em;
+  font: 400 1.4rem/1 var(--serif);
+  letter-spacing: 0;
+}
+.jantar-crianca {
+  margin-top: 12px;
+  font: 400 1.125rem/1.3 var(--serif);
+  font-variant-numeric: lining-nums;
+}
+.jantar-inclusos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 20px 0 12px;
+  font-weight: 500;
+}
+.jantar-inclusos li:not(:last-child)::after {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 1px;
+  margin: 0 10px;
+  vertical-align: 0.3em;
+  background: var(--dourado);
+}
+.jantar-valor .texto {
+  max-width: 21em;
+  line-height: 1.5;
+}
+.jantar-festa {
+  margin-top: 10px;
+  font: italic 400 1.125rem/1.4 var(--serif);
+}
+.jantar-valor .botao {
+  margin-top: 20px;
+}
+
+/* ---------- a reserva: a mesa e a ficha ---------- */
+.presenca {
+  /* a toalha passa da tela: sem isto o celular afasta a página inteira para caber */
+  overflow-x: clip;
+}
+.reserva {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.reserva-mesa {
+  /* maior que a tela: a toalha encosta nas bordas */
+  width: min(118vw, 74svh);
+  margin: 0 0 -4vw 50%;
+  translate: -50% 0;
+}
+.mesa {
+  position: relative;
+  aspect-ratio: 1;
+  container-type: inline-size;
+}
+.mesa-toalha {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@property --a {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+.posto {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--posto);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(var(--a)) translateY(var(--raio));
+  transition:
+    --a 0.9s var(--macio),
+    width 0.9s var(--macio),
+    transform 0.9s var(--macio);
+}
+.posto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: posto-chega 0.9s var(--macio) both;
+}
+@keyframes posto-chega {
+  from {
+    opacity: 0;
+    scale: 1.35;
+    translate: 0 26%;
+  }
+}
+.posto > span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  rotate: calc(var(--a) * -1);
+  /* o nome sempre cabe dentro do prato de cima */
+  font: 400 calc(min(0.92cqw * var(--s), 1cqw) * 21 / var(--letras)) / 1 var(--serif);
+  white-space: nowrap;
+}
+.posto--vago > span {
+  inset: 25%;
+  border: 1.5px dashed var(--grafite);
+  border-radius: 50%;
+  background: rgb(250 250 248 / 0.34);
+  font: 400 calc(5cqw * var(--s)) / 1 var(--serif);
+  transition: background 0.3s;
+}
+@media (hover: hover) {
+  .posto--vago:hover > span {
+    background: var(--offwhite);
+  }
+}
+
+.reserva-ficha {
+  position: relative;
+  max-width: 34rem;
+  width: 100%;
+  margin: 0 auto;
+}
+.passos {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 0 14px;
+  list-style: none;
+  padding: 0;
+  margin: 26px 0 0;
+  font-size: 0.9375rem;
+}
+.passos li {
+  padding-top: 10px;
+  border-top: 2px solid var(--cinza-medio);
+  color: var(--chumbo);
+  transition:
+    border-color 0.5s,
+    color 0.5s;
+}
+.passos li[aria-current],
+.passos li[data-feito] {
+  border-color: var(--dourado);
+  color: var(--grafite);
+}
+.passos li[aria-current] {
+  font-weight: 500;
+}
+.reserva .ficha-previa {
+  margin-top: 24px;
+}
+.reserva .ficha {
+  max-width: none;
+  gap: 26px;
+  margin-top: 34px;
+}
+.reserva-passo {
+  font: 400 2rem/1.15 var(--serif);
+  outline: 0;
+  scroll-margin-top: 90px;
+}
+.reserva .ficha .reserva-passo + .texto {
+  margin-top: -14px;
+}
+.convidados {
+  display: grid;
+  gap: 22px;
+  list-style: none;
+  padding: 0;
+}
+.convidados li {
+  display: flex;
+  align-items: flex-end;
+  animation: chega 0.6s both;
+}
+.convidados .campo {
+  flex: 1;
+}
+.reserva ::placeholder {
+  color: var(--chumbo);
+  opacity: 0.75;
+}
+.meia {
+  position: relative;
+  align-self: flex-end;
+  margin-left: 14px;
+  cursor: pointer;
+}
+.meia input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.meia span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--cinza-medio);
+  font-size: 0.9375rem;
+  transition:
+    background 0.3s,
+    border-color 0.3s;
+}
+.meia input:checked + span {
+  background: var(--serenity);
+  border-color: var(--serenity);
+  font-weight: 500;
+}
+.meia input:focus-visible + span {
+  outline: 2px solid var(--suave);
+  outline-offset: 3px;
+}
+.conta-pessoas span {
+  display: block;
+}
+/* criança ganha um prato menor */
+.posto[data-crianca] img,
+.posto[data-crianca] > span {
+  scale: 0.8;
+}
+.posto > img,
+.posto > span {
+  transition: scale 0.6s var(--macio);
+}
+.tirar {
+  width: 50px;
+  height: 50px;
+  margin-right: -14px;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--chumbo);
+}
+.adicionar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 0 18px;
+  border: 1px dashed var(--suave);
+  font-weight: 500;
+  text-align: left;
+  transition: background 0.3s;
+}
+.adicionar span {
+  font: 400 1.6rem/1 var(--serif);
+}
+@media (hover: hover) {
+  .adicionar:hover {
+    background: var(--claro);
+  }
+}
+.extras summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+.extras summary::-webkit-details-marker {
+  display: none;
+}
+.extras summary::after {
+  content: '+';
+  font: 400 1.6rem/1 var(--serif);
+}
+.extras[open] summary::after {
+  content: '−';
+}
+.extras .campo {
+  margin-top: 20px;
+}
+.conta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding-top: 22px;
+  border-top: 1px solid var(--cinza-medio);
+}
+.conta strong {
+  font: 300 3.2rem/1 var(--titulo);
+  letter-spacing: -0.025em;
+  font-variant-numeric: lining-nums;
+}
+
+/* o cartão do Pix */
+.pix {
+  display: grid;
+  gap: 20px;
+  padding: 28px 24px 24px;
+  background: var(--grafite);
+  color: var(--offwhite);
+  box-shadow:
+    inset 0 0 0 7px var(--grafite),
+    inset 0 0 0 8px rgb(212 175 124 / 0.75),
+    0 30px 60px -24px rgb(47 58 69 / 0.6);
+}
+.pix-valor {
+  margin: 8px 0 10px;
+  font: 300 clamp(3.2rem, 15vw, 4.2rem) / 1 var(--titulo);
+  letter-spacing: -0.03em;
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+}
+.qr {
+  display: block;
+  width: 168px;
+  height: 168px;
+  background: var(--offwhite);
+  color: #1d252d;
+}
+.pix-codigo {
+  padding: 14px 16px;
+  background: rgb(250 250 248 / 0.09);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  user-select: all;
+  -webkit-user-select: all;
+}
+.pix .botao {
+  width: 100%;
+  background: var(--serenity);
+  color: var(--grafite);
+}
+.pix .botao[data-feito] {
+  background: var(--dourado);
+}
+.pix-dica {
+  font-size: 0.9375rem;
+  color: var(--cinza-medio);
+}
+.comprovante {
+  display: grid;
+  gap: 16px;
+  margin-top: 8px;
+}
+.comprovante h4 {
+  font: 400 1.6rem/1.2 var(--serif);
+}
+.comprovante .texto,
+.presenca .comprovante .texto {
+  margin-top: -10px;
+}
+.ficha-aviso {
+  padding: 18px 20px;
+  border-left: 0;
+  background: var(--claro);
+}
+.reserva .acoes {
+  margin-top: 0;
+}
+.acoes--fim {
+  padding-top: 14px;
+  border-top: 1px solid var(--cinza-medio);
+}
+.reserva .elo {
+  justify-self: start;
+}
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* no celular o QR code não serve para quem já está nele, mas serve para quem está ao lado */
+@media (max-width: 559px) {
+  .qr {
+    width: 132px;
+    height: 132px;
+  }
+}
+@media (min-width: 560px) {
+  .pix {
+    padding: 38px 36px 32px;
+  }
+  .pix-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+}
+@media (max-width: 559px) {
+  .pix-topo {
+    display: grid;
+    gap: 18px;
+  }
+}
+
+/* celular em pé: os itens em duas colunas, sem traço sobrando no fim da linha */
+@media (max-width: 559px) {
+  .jantar-inclusos {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 2px 28px;
+  }
+  .jantar-inclusos li::after {
+    display: none !important;
+  }
+}
+@media (max-aspect-ratio: 1/1) and (max-height: 719px) {
+  .etapa {
+    top: 55svh;
+  }
+  .etapa .titulo {
+    font-size: 2.6rem;
+  }
+  .etapa .texto {
+    margin-top: 6px;
+    line-height: 1.45;
+  }
+  .etapa ul {
+    margin-top: 8px;
+  }
+  .etapa li {
+    font-size: 1.0625rem;
+    line-height: 1.42;
+  }
+  .jantar-preco {
+    font-size: 3.7rem;
+  }
+  .jantar-inclusos {
+    margin: 14px 0 8px;
+  }
+  .jantar-valor .botao {
+    margin-top: 14px;
+  }
+}
+@media (min-width: 700px) and (max-aspect-ratio: 1/1) {
+  .jantar-preco {
+    font-size: 8rem;
+  }
+  .jantar-valor {
+    font-size: 1.125rem;
+  }
+  .etapa li {
+    font-size: 1.35rem;
+  }
+}
+
+/* ---------- telas deitadas ---------- */
+@media (min-aspect-ratio: 1/1) {
+  .jantar-titulo {
+    top: 9vh;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .jantar-titulo h2 {
+    font-size: 1.7rem;
+  }
+  .jantar-titulo .nota {
+    text-align: left;
+  }
+  .etapa {
+    top: 52vh;
+    right: auto;
+    width: 33vw;
+    translate: 0 -50%;
+  }
+  .etapa .texto {
+    margin-top: 18px;
+    font-size: 1.125rem;
+  }
+  .etapa ul {
+    margin-top: 26px;
+  }
+  .etapa li {
+    padding: 0.42em 0;
+    border-top: 1px solid var(--cinza-medio);
+    font-size: 1.3rem;
+    line-height: 1.35;
+  }
+  .jantar-valor {
+    top: 52vh;
+  }
+  .jantar-preco {
+    font-size: clamp(4rem, min(9vw, 17vh), 9rem);
+  }
+  .jantar-inclusos {
+    margin: 26px 0 14px;
+    font-size: 1.125rem;
+  }
+  .jantar-valor .texto {
+    max-width: 27em;
+  }
+  .jantar-valor .botao {
+    margin-top: 28px;
+  }
+
+  .reserva {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    gap: 5vw;
+    align-items: start;
+    max-width: 96rem;
+    margin: 0 auto;
+  }
+  .reserva-mesa {
+    position: sticky;
+    top: max(20px, 50vh - 25vw);
+    width: min(52vw, 100vh);
+    margin: 0;
+    margin-left: calc(var(--mg) * -0.7);
+    translate: none;
+    justify-self: center;
+  }
+  .reserva-ficha {
+    max-width: 36rem;
+    padding-top: 5vh;
+  }
+}
+
+/* celular deitado */
+@media (min-aspect-ratio: 1/1) and (max-height: 520px) {
+  .jantar-titulo {
+    top: 14px;
+    right: auto;
+  }
+  .jantar-titulo .nota {
+    display: none;
+  }
+  .etapa {
+    top: 54vh;
+    width: 40vw;
+  }
+  .etapa .titulo {
+    font-size: 2.4rem;
+  }
+  .etapa .texto {
+    margin-top: 6px;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+  .etapa ul {
+    margin-top: 8px;
+  }
+  .etapa li {
+    padding: 0.16em 0;
+    border: 0;
+    font-size: 1.0625rem;
+    line-height: 1.3;
+  }
+  .jantar-preco {
+    font-size: 3.6rem;
+  }
+  .jantar-preco span {
+    font-size: 1.1rem;
+  }
+  .jantar-inclusos {
+    margin: 10px 0 4px;
+    font-size: 1rem;
+  }
+  .jantar-valor .texto {
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+  .jantar-valor .botao {
+    margin-top: 10px;
+    min-height: 48px;
+  }
+}
+
+/* quem pede menos movimento recebe o cardápio parado, um prato embaixo do outro */
+@media (prefers-reduced-motion: reduce) {
+  .jantar {
+    padding: 14svh var(--mg) 0;
+  }
+  .jantar-palco,
+  .jantar-titulo,
+  .etapa,
+  .jantar-valor {
+    position: static;
+    height: auto;
+    width: auto;
+    translate: none;
+    overflow: visible;
+  }
+  .etapa {
+    padding-top: 9svh;
+  }
+  .etapa > img {
+    display: block;
+    width: 100%;
+    max-width: 44rem;
+    aspect-ratio: 1400 / 1064;
+  }
+  .jantar-valor {
+    padding-top: 14svh;
+  }
+}
+@media (prefers-reduced-motion: reduce) and (min-aspect-ratio: 1/1) {
+  .etapa {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    align-items: center;
+    gap: 5vw;
+  }
+  .etapa > img {
+    order: 1;
+  }
+}

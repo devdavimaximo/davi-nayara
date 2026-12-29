@@ -1,0 +1,14 @@
+{
+  "capa": {"alt":"O casal abraçado no campo, sob o céu azul","ceu":0.16,"recorte":true},
+  "capa-larga": {"alt":"O casal abraçado no meio do campo, sob o céu aberto","max":3200},
+  "davi": {"alt":"Ele, de camisa branca, olhando para ela"},
+  "nayara": {"alt":"Ela, de vestido branco, olhando para ele e sorrindo"},
+  "juntos": {"alt":"Os dois abraçados, sorrindo de olhos fechados"},
+  "juntos-larga": {"alt":"Os dois sentados no campo, um olhando para o outro"},
+  "ensaio-02": {"alt":"Ele a conduz pela mão num passo de dança"},
+  "ensaio-03": {"alt":"Ele ri com ela nos braços","pb":true},
+  "ensaio-05": {"alt":"Um beijo na testa diante do guarda-sol branco"},
+  "ensaio-08": {"alt":"Rosto com rosto, quase um beijo"},
+  "ensaio-11": {"alt":"Um beijo na testa no fim da tarde"},
+  "fim": {"alt":"O casal caminha de mãos dadas, de costas","max":3200}
+}

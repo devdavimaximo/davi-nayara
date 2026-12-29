@@ -1,0 +1,8 @@
+{
+  "capa": {"alt":"Ela encosta a cabeça no ombro dele, de olhos fechados, com a aliança na mão e tulipas de luz ao fundo","escura":true,"saturacao":0.82,"ceu":0.19,"recorte":[[512,522],[499,502],[494,482],[501,461],[508,441],[520,421],[530,403],[545,388],[561,375],[580,366],[600,361],[616,360],[634,366],[651,372],[668,376],[685,378],[702,384],[722,387],[743,388],[756,400],[764,418],[768,440],[766,462],[758,481],[753,502],[757,560],[740,640],[700,700],[560,700],[540,620],[510,590]]},
+  "convite": {"alt":"Ela encosta a cabeça no ombro dele, de olhos fechados, num campo dourado de fim de tarde","escura":true},
+  "convite-larga": {"alt":"Ela encosta a cabeça no ombro dele, de olhos fechados, num campo dourado de fim de tarde"},
+  "menu": {"alt":"Os dois de rosto colado, ela piscando","pb":true,"corte":[0,0,900,1125]},
+  "fim": {"alt":"Os dois sentados entre tulipas de luz, à noite","escura":true,"saturacao":0.8,"ceu":0.3,"faixa":0.06},
+  "fim-larga": {"alt":"Os dois se olham no meio das tulipas de luz","escura":true,"saturacao":0.82,"ceu":0.3,"faixa":0.05,"max":3200}
+}

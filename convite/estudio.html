@@ -1,0 +1,33 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Estúdio do sítio</title>
+<!-- só para desenvolvimento: a cena 3D sozinha, com um controle do trajeto (?controle). Com ?aliancas, a cena das alianças. Não vai para a publicação. -->
+<style>
+  html, body, canvas { margin: 0; width: 100%; height: 100%; display: block; overflow: hidden; }
+  input { position: fixed; left: 5%; bottom: 20px; width: 90%; }
+</style>
+<canvas id="c"></canvas>
+<script type="module">
+  import '/src/estilos/base.css';
+  import { montar } from '/src/sitio/palco.ts';
+  import { desenharCartao } from '/src/sitio/cartao.ts';
+  const t = performance.now();
+  const q = new URLSearchParams(location.search);
+  await Promise.all(['300 100px "Playfair Titulo"', 'italic 400 44px Playfair'].map((f) => document.fonts.load(f)));
+  const tela = document.getElementById('c');
+  const medida = { largura: innerWidth, altura: innerHeight, dpr: devicePixelRatio, leve: q.has('leve') };
+  const aliancas = async () => {
+    const [a, g, { wedding: w }] = await Promise.all([import('/src/aliancas/palco.ts'), import('/src/aliancas/gravacao.ts'), import('/src/config/wedding.ts')]);
+    await document.fonts.load('400 100px Playfair');
+    return a.montar(tela, { ...medida, gravacoes: [w.noivos.ela, w.noivos.ele].map((n) => g.desenharGravacao(`${n} · ${w.dataCurta}`)) });
+  };
+  (q.has('aliancas') ? aliancas() : montar(tela, { cartao: desenharCartao(q.get('para') ?? 'Seu nome', 'Davi & Nayara'), ...medida })).then((p) => {
+    window.palco = p;
+    window.tempo = performance.now() - t;
+    if (!q.has('controle')) return;
+    const i = Object.assign(document.createElement('input'), { type: 'range', min: 0, max: q.has('aliancas') ? 5.45 : 1, step: 0.0005, value: 0 });
+    i.oninput = () => p.ir(+i.value);
+    document.body.append(i);
+    p.ligar(true);
+  });
+</script>

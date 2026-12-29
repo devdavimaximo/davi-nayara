@@ -1,0 +1,21 @@
+# dependências e arquivos gerados
+node_modules/
+dist/
+*.tsbuildinfo
+*.log
+
+# chaves e senhas
+.env
+.env.*
+!.env.example
+
+# anotações e configurações locais
+*.md
+!/README.md
+.*
+!.gitignore
+!.env.example
+
+# sistema
+Thumbs.db
+desktop.ini

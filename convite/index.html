@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR" data-estado="selado">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Davi &amp; Nayara, 29 de outubro de 2027</title>
+    <meta name="description" content="Você recebeu um convite de casamento. Toque no selo para abrir." />
+    <!-- convite pessoal: só quem recebe o link deve chegar aqui -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#fafaf8" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Davi &amp; Nayara, 29 de outubro de 2027" />
+    <meta property="og:description" content="Você recebeu um convite de casamento. Toque no selo para abrir." />
+    <link rel="preload" as="image" href="/src/assets/selo.webp" />
+    <link rel="preload" as="font" type="font/woff2" href="/src/assets/fontes/playfair-titulo.woff2" crossorigin />
+    <link rel="stylesheet" href="/src/estilos/base.css" />
+    <link rel="stylesheet" href="/src/estilos/cenas.css" />
+    <link rel="stylesheet" href="/src/estilos/jantar.css" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Davi &amp; Nayara convidam você para a celebração do seu casamento, na sexta-feira, 29 de outubro de 2027. Para abrir o convite completo, ative o JavaScript do navegador.</noscript>
+    <script type="module">
+      // primeiro a abertura aparece, depois o resto do convite é chamado
+      let chamado = false;
+      const chamar = () => {
+        if (chamado) return;
+        chamado = true;
+        import('/src/main.tsx');
+      };
+      try {
+        new PerformanceObserver((l, o) => {
+          if (!l.getEntriesByName('first-contentful-paint').length) return;
+          o.disconnect();
+          requestAnimationFrame(() => setTimeout(chamar));
+        }).observe({ type: 'paint', buffered: true });
+      } catch {
+        chamar();
+      }
+      setTimeout(chamar, document.hidden ? 0 : 1200);
+      document.querySelector('.abertura')?.addEventListener('pointerdown', chamar, { once: true });
+    </script>
+  </body>
+</html>

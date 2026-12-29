@@ -1,0 +1,104 @@
+{
+ "capa": {
+  "w": 928,
+  "h": 1656,
+  "avif": [
+   480,
+   800,
+   928
+  ],
+  "webp": [
+   800
+  ],
+  "alt": "Ela encosta a cabeça no ombro dele, de olhos fechados, com a aliança na mão e tulipas de luz ao fundo",
+  "escura": true,
+  "previa": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAABwBQCdASoUACQAPu1srFEppaQipWzJMB2JQBibBzv3+zO4KJQjVsu+dUdplRSPN+fs/MwAAP75vF3Q/RTuuwsurR1hKOzVEYsHCF4q88JEaVAeYMwm1FpHYivxNU2IML9NhNggHUYXssYa3VTqrYOfFvSaEZka16d1wQ6tamQIUs2fkuvg3vIf3lffMtq6hZQF3bac/KQKGUBNbhzmTNR8lQCtB0A/JgAAAA==",
+  "recorte": {
+   "w": 928,
+   "h": 1656,
+   "avif": [
+    480,
+    800,
+    928
+   ],
+   "webp": [
+    800
+   ]
+  }
+ },
+ "fim": {
+  "w": 1392,
+  "h": 1206,
+  "avif": [
+   480,
+   800,
+   1200,
+   1392
+  ],
+  "webp": [
+   800
+  ],
+  "alt": "Os dois sentados entre tulipas de luz, à noite",
+  "escura": true,
+  "previa": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAACwBACdASoUABEAPu1qrVCppaQiqAqpMB2JQBWAAiObpLhoh6aV6kqrQ3pSY/wAAP7yn58rTX3ZBCNgfZboacqCINor6Qy63ifwTH9B4dGkZOdAqUk3Cgd2CXpeMn9RYRE2YOhded4OJyTRLDinbLDKBMfdM7OFtYGmdnC2vbTeP6/okr5wiAZ3jeAvYAAA"
+ },
+ "fim-larga": {
+  "w": 1392,
+  "h": 1206,
+  "avif": [
+   480,
+   800,
+   1200,
+   1392
+  ],
+  "webp": [
+   800
+  ],
+  "alt": "Os dois se olham no meio das tulipas de luz",
+  "escura": true,
+  "previa": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAQBQCdASoUABEAPu1oqVAppiOiqA1RMB2JQBAk0vAM6wCaT/I6GCmi/d9kZOig5FbgAP70G/vyZ+I4vRPCwrzkg+rNp0Zq7nQro5mbXM/ym/8Ls1D6VJEXaX9D0D7AuArcBrRBJsHec3ZOaCCG0NerRh0Q2RLS6Xl30AAA"
+ },
+ "menu": {
+  "w": 900,
+  "h": 1125,
+  "avif": [
+   480,
+   800,
+   900
+  ],
+  "webp": [
+   800
+  ],
+  "alt": "Os dois de rosto colado, ela piscando",
+  "previa": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAACQBQCdASoUABkAPu1grFAppSQisBgIATAdiWkAE8AA1dMVfesgWHFlD1GlG3/v2DCmy5s+QAD+w+wiMenrcqLBbTJCd8tsEAEPSVo95QS9p/vMdRSOjexOnj5OLTpAbfUxcIV1iifPjN8S20TTRHbERCdqs4AxwxcK+4V/KYFyirT6G0pmORroASC/bYgfw9rYFWkeeuKYEKJZwi3mcR4AAAA="
+ },
+ "convite": {
+  "w": 900,
+  "h": 1351,
+  "avif": [
+   480,
+   800,
+   900
+  ],
+  "webp": [
+   800
+  ],
+  "alt": "Ela encosta a cabeça no ombro dele, de olhos fechados, num campo dourado de fim de tarde",
+  "escura": true,
+  "previa": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAADwBQCdASoUAB4APu1qrlCppaQiqAqpMB2JagDIyuz/csACs3b65G/OsNCPZfMzKtyoktlDhj41AAD++s8i7Ow6wcfmWkvdpdPJeGiWA/GQuFA94M3sSFYe7854TQuI3ZYwNYpt81pAZkm3fnVU6I/osMV+S5cUDUWOHyvpjm/o5pTpWVSdBGzqRxelRqwicn2gwl3eAx03BYX6TVQSH1kTtpz1hvlNgLuQAA=="
+ },
+ "convite-larga": {
+  "w": 900,
+  "h": 1351,
+  "avif": [
+   480,
+   800,
+   900
+  ],
+  "webp": [
+   800
+  ],
+  "alt": "Ela encosta a cabeça no ombro dele, de olhos fechados, num campo dourado de fim de tarde",
+  "previa": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAADwBQCdASoUAB4APu1qrlCppaQiqAqpMB2JagDIyuz/csACs3b65G/OsNCPZfMzKtyoktlDhj41AAD++s8i7Ow6wcfmWkvdpdPJeGiWA/GQuFA94M3sSFYe7854TQuI3ZYwNYpt81pAZkm3fnVU6I/osMV+S5cUDUWOHyvpjm/o5pTpWVSdBGzqRxelRqwicn2gwl3eAx03BYX6TVQSH1kTtpz1hvlNgLuQAA=="
+ }
+}

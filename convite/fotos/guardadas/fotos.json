@@ -1,0 +1,10 @@
+{
+  "davi": {"alt":"Ele olhando para ela","saturacao":0.82,"corte":[196,0,597,928]},
+  "nayara": {"alt":"Ela olhando para ele e sorrindo","saturacao":0.82,"corte":[793,0,597,928]},
+  "juntos-larga": {"alt":"As mãos dos dois, com a aliança, sobre um campo de tulipas de luz","escura":true,"saturacao":0.76},
+  "ensaio-02": {"alt":"Um beijo debaixo de um arco de luzes","saturacao":0.42,"corte":[0,190,928,1160]},
+  "ensaio-03": {"alt":"Ele de joelhos, com a aliança, enquanto ela ainda não viu","saturacao":0.82,"corte":[0,180,928,1160]},
+  "ensaio-08": {"alt":"Os dois mostram a aliança","saturacao":0.82,"corte":[350,0,742,928]},
+  "beijo": {"alt":"Um beijo, com a aliança em primeiro plano","saturacao":0.82},
+  "alianca": {"alt":"As mãos dos dois, com a aliança, sobre um campo de tulipas de luz","escura":true,"saturacao":0.76,"max":3200}
+}

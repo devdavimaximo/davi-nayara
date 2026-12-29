@@ -1,0 +1,149 @@
+.atelie {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 56px var(--mg) 120px;
+}
+.atelie header .texto {
+  margin-top: 14px;
+}
+.atelie-entrada {
+  display: grid;
+  gap: 28px;
+  justify-items: start;
+  margin-top: 40px;
+}
+.atelie .campo {
+  width: 100%;
+}
+.atelie .campo small {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.9375rem;
+  color: var(--chumbo);
+}
+.atelie ::placeholder {
+  color: var(--chumbo);
+  opacity: 0.75;
+}
+.atelie-lista {
+  margin-top: 64px;
+}
+.atelie-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 28px;
+}
+.atelie-topo h2 {
+  margin-right: auto;
+  font: 300 2.2rem/1.2 var(--titulo);
+  font-variant-numeric: lining-nums;
+}
+.atelie-lista ol {
+  list-style: none;
+  padding: 0;
+  margin-top: 14px;
+}
+.atelie-lista li {
+  padding: 14px 0 6px;
+  border-top: 1px solid var(--cinza-medio);
+}
+.atelie-lista li input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 400 1.6rem/1.2 var(--serif);
+  text-overflow: ellipsis;
+}
+.atelie-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+}
+.atelie-aviso {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  translate: -50% 0;
+  max-width: calc(100vw - 40px);
+  padding: 14px 24px;
+  background: var(--grafite);
+  color: var(--offwhite);
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.atelie-aviso[data-visivel='true'] {
+  opacity: 1;
+}
+.marcadores {
+  display: none;
+}
+@media (min-width: 960px) {
+  .atelie {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    column-gap: 88px;
+    align-items: start;
+  }
+  .atelie header {
+    grid-column: 1 / -1;
+  }
+  .atelie-entrada {
+    position: sticky;
+    top: 40px;
+  }
+  .atelie-lista {
+    margin-top: 40px;
+  }
+}
+/* oito marcadores por folha A4, com linha de corte */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 12mm;
+  }
+  html {
+    background: none;
+  }
+  .atelie {
+    display: block;
+    max-width: none;
+    padding: 0;
+  }
+  .atelie > :not(.marcadores) {
+    display: none;
+  }
+  .marcadores {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 66mm;
+  }
+  .marcador {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 5mm;
+    padding: 7mm;
+    border: 0.2mm dashed var(--cinza-medio);
+    margin: 0 -0.2mm -0.2mm 0;
+    text-align: center;
+    break-inside: avoid;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .marcador strong {
+    font: 300 24pt/1.1 var(--titulo);
+  }
+  .marcador i {
+    width: 14mm;
+    height: 0.3mm;
+    background: var(--dourado);
+  }
+  .marcador small {
+    font: 400 9pt/1.2 var(--serif);
+  }
+}
